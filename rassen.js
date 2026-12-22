@@ -57,6 +57,7 @@ const RASSEN = [
 {id:"spitzhaube",t:"huhn",s:2,n:"Appenzeller Spitzhaube",g:"haube",o:"Schweiz",m:"Nach vorn geneigte Haube und V-förmiger Hörnerkamm."},
 {id:"barnevelder",t:"huhn",s:2,n:"Barnevelder",g:"muster",o:"Niederlande",m:"Braune Federn mit doppeltem schwarzem Saum, der grün schimmert."},
 {id:"hamburger",t:"huhn",s:2,n:"Hamburger Huhn",g:"muster",o:"Norddeutschland und Niederlande",m:"Zierlich, mit Rosenkamm und oft mit schwarzen Tupfen auf hellem Grund."},
+{id:"strupphuhn",t:"huhn",s:2,n:"Strupphuhn",g:"haube",o:"vermutlich Asien",m:"Die Federn biegen sich nach außen und wirken wie gelockt. Bei Regen wird es schnell nass."},
 // Hühner, schwer
 {id:"lakenfelder",t:"huhn",s:3,n:"Lakenfelder",g:"kontrast",o:"Deutschland und Niederlande",m:"Weißer Körper, Hals und Schwanz tiefschwarz."},
 {id:"welsumer",t:"huhn",s:3,n:"Welsumer",g:"braun",o:"Niederlande",m:"Rebhuhnfarbig mit einfachem Kamm und gelben Beinen. Legt dunkelbraune Eier."},
