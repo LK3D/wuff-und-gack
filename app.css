@@ -4,7 +4,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:#8ECBFF;overflow:hidden;overscroll-behavior:none}
 body{font-family:Figtree,system-ui,sans-serif;font-weight:500;color:var(--nacht);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-#app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(#8ECBFF,#E3F4FF 62%);-webkit-user-select:none;user-select:none}
+#app{position:fixed;inset:0;width:100%;max-width:480px;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(#8ECBFF,#E3F4FF 62%);-webkit-user-select:none;user-select:none}
 h1,h2,.knopf,.tier b,.stufe b,.ruf{font-family:Bagel,Figtree,sans-serif;font-weight:400}
 h1{margin:0;outline:none}h2{margin:0}p{margin:0}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
@@ -73,7 +73,7 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}
 .halter{position:relative;display:flex;width:100%;max-height:100%;aspect-ratio:var(--v)}
 .bild .henne{position:absolute;left:8px;top:-82px;width:90px}
 .rahmen{position:relative;flex:1;min-width:0;border:11px solid #fff;border-radius:48px;background:#fff;overflow:hidden;animation:rein .35s cubic-bezier(.2,1.3,.4,1)}
-.rahmen img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:37px}
+.rahmen img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;border-radius:37px}
 @keyframes rein{from{transform:scale(.94);opacity:0}}
 .bild .hund{position:absolute;right:-16px;bottom:12px;width:98px;height:104px;object-fit:cover;object-position:50% 0}
 .s-frage .blatt{background:#BFE4FF;padding-top:16px;margin-top:44px}

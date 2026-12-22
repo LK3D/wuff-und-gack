@@ -84,13 +84,15 @@ function vorladen(f) {
 function frage() {
   const r = runde, f = r.fragen[r.nr];
   vorladen(f); vorladen(r.fragen[r.nr + 1]);
+  // Der gezeichnete Hund soll keine der Antworten sein.
+  const gast = f.antworten.some((a) => a.id === "beagle") ? "collie" : "beagle";
   zeige("frage", `
     ${himmel("weg")}
     <div class="leiste"><button class="rund klein" id="zu" aria-label="Runde beenden">${icon.zu}</button>
       <div class="punkte" role="img" aria-label="Frage ${r.nr + 1} von ${r.fragen.length}">${r.fragen.map((x, i) => `<i class="${i === r.nr ? "jetzt" : x.tipp === null ? "" : x.tipp === x.rasse.id ? "gut" : "falsch"}"></i>`).join("")}</div></div>
     <div class="bild"><div class="halter" style="--v:${verhaeltnis(f.foto)}"><img class="henne" src="art/henne.svg" alt="">
       <div class="rahmen"><img src="${foto(f.foto)}" alt="Foto der gesuchten Rasse"></div>
-      <img class="hund" src="art/beagle.svg" alt=""></div></div>
+      <img class="hund" src="art/${gast}.svg" alt=""></div></div>
     <div class="blatt"><img class="gras" src="art/gras.svg" alt="">${welle}
       <h1>${waehle(TIERE[r.tier].frage)}</h1>
       <div class="antworten">${f.antworten.map((a) => `<button data-id="${a.id}" class="${a.n.length > 22 ? "lang" : ""}">${esc(a.n)}</button>`).join("")}</div>

@@ -1,5 +1,5 @@
 // Speichert das Spiel für unterwegs. VERSION bei jeder Änderung hochzählen (macht tools/bauen.py).
-const VERSION = "c20d1177";
+const VERSION = "79fb6314";
 const HUELLE = `huelle-${VERSION}`, BILDER = "bilder-1";
 const DATEIEN = ["./", "index.html", "app.css", "app.js", "spiel.js", "rassen.js", "fotos.js", "manifest.webmanifest",
   "fonts/bagel.woff2", "fonts/figtree.woff2", "art/hof.svg", "art/hof-weg.svg", "art/henne.svg", "art/beagle.svg",
