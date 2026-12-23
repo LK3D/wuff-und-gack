@@ -36,6 +36,11 @@ entlebucher: [{"f": "entlebucher-1.webp", "st": "entlebucher-1.webp", "e": "", "
 appenzellerhund: [{"f": "appenzellerhund-1.webp", "st": "appenzellerhund-1.webp", "e": "", "v": 1.235}],
 lagotto: [{"f": "lagotto-1.webp", "st": "lagotto-1.webp", "e": "", "v": 1.285}, {"f": "lagotto-2.webp", "st": "lagotto-2.webp", "e": "", "v": 1.285}],
 hovawart: [{"f": "hovawart-1.webp", "st": "hovawart-1.webp", "e": "", "v": 1.3}, {"f": "hovawart-2.webp", "st": "hovawart-2.webp", "e": "", "v": 1.3}],
+rauhaarbracke: [{"f": "rauhaarbracke-1.webp", "st": "rauhaarbracke-1.webp", "e": "", "v": 1.289}, {"f": "rauhaarbracke-2.webp", "st": "rauhaarbracke-2.webp", "e": "", "v": 1.289}],
+brandlbracke: [{"f": "brandlbracke-1.webp", "st": "brandlbracke-1.webp", "e": "", "v": 1.3}],
+tirolerbracke: [{"f": "tirolerbracke-1.webp", "st": "tirolerbracke-1.webp", "e": "", "v": 1.131}, {"f": "tirolerbracke-2.webp", "st": "tirolerbracke-2.webp", "e": "", "v": 1.131}],
+dachsbracke: [{"f": "dachsbracke-1.webp", "st": "dachsbracke-1.webp", "e": "", "v": 1.3}, {"f": "dachsbracke-2.webp", "st": "dachsbracke-2.webp", "e": "", "v": 1.3}],
+pinscher: [{"f": "pinscher-1.webp", "st": "pinscher-1.webp", "e": "", "v": 1.183}, {"f": "pinscher-2.webp", "st": "pinscher-2.webp", "e": "", "v": 1.183}],
 seidenhuhn: [{"f": "seidenhuhn-1.webp", "st": "seidenhuhn-1.webp", "e": "", "v": 0.96}, {"f": "seidenhuhn-2.webp", "st": "seidenhuhn-2.webp", "e": "", "v": 0.96}],
 brahma: [{"f": "brahma-1.webp", "st": "brahma-1.webp", "e": "", "v": 0.96}],
 cochin: [{"f": "cochin-1.webp", "st": "cochin-1.webp", "e": "", "v": 1.025}, {"f": "cochin-2.webp", "st": "cochin-2.webp", "e": "", "v": 0.96}],
@@ -60,5 +65,6 @@ bielefelder: [{"f": "bielefelder-1.webp", "st": "bielefelder-1.webp", "e": "", "
 cemani: [{"f": "cemani-1.webp", "st": "cemani-1.webp", "e": "", "v": 0.966}, {"f": "cemani-2.webp", "st": "cemani-2.webp", "e": "", "v": 0.96}],
 phoenix: [{"f": "phoenix-1.webp", "st": "phoenix-1.webp", "e": "", "v": 1.3}, {"f": "phoenix-2.webp", "st": "phoenix-2.webp", "e": "", "v": 1.3}],
 lachshuhn: [{"f": "lachshuhn-1.webp", "st": "lachshuhn-1.webp", "e": "", "v": 1.014}, {"f": "lachshuhn-2.webp", "st": "lachshuhn-2.webp", "e": "", "v": 0.96}],
-lafleche: [{"f": "lafleche-1.webp", "st": "lafleche-1.webp", "e": "", "v": 0.96}, {"f": "lafleche-2.webp", "st": "lafleche-2.webp", "e": "", "v": 0.96}]
+lafleche: [{"f": "lafleche-1.webp", "st": "lafleche-1.webp", "e": "", "v": 0.96}, {"f": "lafleche-2.webp", "st": "lafleche-2.webp", "e": "", "v": 0.96}],
+nackthals: [{"f": "nackthals-1.webp", "st": "nackthals-1.webp", "e": "", "v": 0.963}, {"f": "nackthals-2.webp", "st": "nackthals-2.webp", "e": "", "v": 0.963}]
 };

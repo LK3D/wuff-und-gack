@@ -39,6 +39,11 @@ const RASSEN = [
 {id:"appenzellerhund",t:"hund",s:3,n:"Appenzeller Sennenhund",g:"sennen",o:"Schweiz",m:"Mittelgroß und kurzhaarig, die Rute liegt eingerollt auf dem Rücken."},
 {id:"lagotto",t:"hund",s:3,n:"Lagotto Romagnolo",g:"locken",o:"Italien",m:"Dichte, wollige Locken am ganzen Körper. Er wird als Trüffelhund eingesetzt."},
 {id:"hovawart",t:"hund",s:3,n:"Hovawart",g:"plusch",o:"Deutschland",m:"Langes, leicht welliges Fell in Blond, Schwarz oder Schwarzmarken."},
+{id:"rauhaarbracke",t:"hund",s:3,n:"Steirische Rauhaarbracke",g:"bracke",o:"Steiermark",m:"Raues, zottiges Fell in Rot oder Falb. Carl Peintinger züchtete sie ab 1870 in der Steiermark."},
+{id:"brandlbracke",t:"hund",s:3,n:"Brandlbracke",g:"bracke",o:"Österreich",m:"Schwarz und kurzhaarig, mit rotbraunen Flecken über den Augen. Deshalb heißt sie auch Vieräugl."},
+{id:"tirolerbracke",t:"hund",s:3,n:"Tiroler Bracke",g:"bracke",o:"Tirol",m:"Schlanker Jagdhund mit breiten Hängeohren, meist rot oder schwarzrot."},
+{id:"dachsbracke",t:"hund",s:3,n:"Alpenländische Dachsbracke",g:"bracke",o:"Österreich",m:"Kräftiger Körper auf kurzen Beinen, mit dichtem Fell, meist hirschrot."},
+{id:"pinscher",t:"hund",s:3,n:"Österreichischer Pinscher",g:"plusch",o:"Österreich",m:"Früher der typische Hofhund auf dem Bauernhof. Heute ist er selten."},
 // Hühner, leicht
 {id:"seidenhuhn",t:"huhn",s:1,n:"Seidenhuhn",g:"haube",o:"Ostasien",m:"Das Gefieder wirkt wie Fell. Die Haut ist dunkel, und es hat fünf Zehen."},
 {id:"brahma",t:"huhn",s:1,n:"Brahma",g:"riese",o:"USA, asiatische Vorfahren",m:"Sehr groß, mit dicht befiederten Füßen und kleinem Erbsenkamm."},
@@ -47,6 +52,7 @@ const RASSEN = [
 {id:"paduaner",t:"huhn",s:1,n:"Paduaner",g:"haube",o:"Europa",m:"Große runde Federhaube und Federbart, dafür kein Kamm."},
 {id:"italiener",t:"huhn",s:1,n:"Italiener",g:"land",o:"Italien",m:"Schlank, mit großem Kamm, weißen Ohrscheiben und gelben Beinen."},
 {id:"sussex",t:"huhn",s:1,n:"Sussex",g:"land",o:"England",m:"Oft weiß mit schwarz gezeichnetem Hals und schwarzem Schwanz."},
+{id:"nackthals",t:"huhn",s:1,n:"Nackthalshuhn",g:"land",o:"Siebenbürgen, früher Österreich-Ungarn",m:"Hals und Kropf sind nackt und rot. 1875 war es in Wien erstmals auf einer großen Ausstellung zu sehen."},
 {id:"wyandotte",t:"huhn",s:1,n:"Wyandotte",g:"muster",o:"USA",m:"Runder Körper und flacher Rosenkamm, oft mit dunkel gesäumten Federn."},
 // Hühner, mittel
 {id:"araucana",t:"huhn",s:2,n:"Araucana",g:"land",o:"Chile",m:"Legt türkise Eier. Viele Tiere haben Federbüschel an den Ohren oder keinen Schwanz."},
