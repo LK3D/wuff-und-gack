@@ -1,5 +1,5 @@
 // Speichert das Spiel für unterwegs. VERSION bei jeder Änderung hochzählen (macht das Bauprogramm).
-const VERSION = "d1908f02";
+const VERSION = "7c086bdc";
 const HUELLE = `gez-huelle-${VERSION}`, BILDER = "gez-bilder-92bce9db";
 const DATEIEN = ["./", "index.html", "app.css", "app.js", "spiel.js", "rassen.js", "fotos.js", "manifest.webmanifest",
   "fonts/bagel.woff2", "fonts/figtree.woff2", "art/hof.svg", "art/hof-weg.svg", "art/henne.svg", "art/beagle.svg",

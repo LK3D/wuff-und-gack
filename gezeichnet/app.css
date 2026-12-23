@@ -132,7 +132,7 @@ h2{font-size:26px;line-height:1.1;padding:0 4px}.s-ergebnis p{font-size:16px;fon
 .drei{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:18px}.drei .knopf{font-size:21px}
 
 /* Alle Rassen */
-.s-liste{display:block;overflow-y:auto;background:#D9EEFF;-webkit-overflow-scrolling:touch;padding:0 18px calc(var(--unten) + 30px)}
+#app.s-liste{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 18px calc(var(--unten) + 30px)}
 .kopf{display:flex;align-items:center;gap:14px;padding:calc(var(--oben) + 12px) 0 16px}.kopf h1{font-size:34px;line-height:1}
 .wahl{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:26px;padding:5px;position:sticky;top:calc(var(--oben) + 6px);z-index:3}
 .wahl button{height:44px;border-radius:22px;font-size:18px;font-weight:700}.wahl [aria-pressed=true]{background:var(--gelb)}
@@ -163,3 +163,4 @@ details ul{padding-left:18px;margin:10px 0}details li{margin-bottom:6px;overflow
 .raster i{background:#BDE2FF}
 .s-start .links{left:6px;bottom:42px}.s-start .rechts{right:10px;bottom:30px}
 .s-start .henne{display:none}
+#app.s-liste{background:#E6F4FF}
