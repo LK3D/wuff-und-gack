@@ -2,8 +2,6 @@
 const app = document.getElementById("app");
 const waehle = (a) => a[Math.floor(Math.random() * a.length)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-// Der Rahmen richtet sich nach dem Foto, damit kein Tier abgeschnitten wird.
-const verhaeltnis = (f) => Math.min(1.35, Math.max(0.86, f.v));
 const foto = (f) => `fotos/${f.f}`;
 const TIERE = { hund: { n: "Hunde", frage: ["Wer schaut da?", "Na, wer ist das?", "Wer wartet hier?", "Wen siehst du?"] }, huhn: { n: "Hühner", frage: ["Wer schaut da?", "Na, wer ist das?", "Wer gackert hier?", "Wen siehst du?"] } };
 const LOB = ["Genau!", "Richtig!", "Stimmt!", "Erkannt!"];
@@ -61,7 +59,7 @@ function stufen(tier) {
     const p = Spiel.rekord(tier, s), von = RUNDE[tier];
     return `<button class="stufe ${klasse}" data-s="${s}"><span class="oben"><b>${STUFEN[s]}</b>${sterne(p === null ? 0 : Spiel.sterne(p, von))}</span><span>${p === null ? WEGE[s] : `Rekord: ${p} von ${von}`}</span></button>`;
   };
-  const [a, b] = tier === "hund" ? ["dalmatiner", "bordercollie"] : ["altsteirer", "vorwerk"];
+  const [a, b] = tier === "hund" ? ["dalmatiner", "corgi"] : ["altsteirer", "vorwerk"];
   zeige("stufen", `
     ${himmel()}
     <button class="rund" id="zurueck" aria-label="Zurück">${icon.zurueck}</button>
@@ -90,10 +88,9 @@ function frage() {
     ${himmel("weg")}
     <div class="leiste"><button class="rund klein" id="zu" aria-label="Runde beenden">${icon.zu}</button>
       <div class="punkte" role="img" aria-label="Frage ${r.nr + 1} von ${r.fragen.length}">${r.fragen.map((x, i) => `<i class="${i === r.nr ? "jetzt" : x.tipp === null ? "" : x.tipp === x.rasse.id ? "gut" : "falsch"}"></i>`).join("")}</div></div>
-    <div class="bild"><div class="halter" style="--v:${verhaeltnis(f.foto)}"><img class="henne" src="art/henne.svg" alt="">
-      <div class="rahmen"><img src="${foto(f.foto)}" alt="Foto der gesuchten Rasse"></div>
-      <img class="hund" src="art/${gast}.svg" alt=""></div></div>
-    <div class="blatt"><img class="gras" src="art/gras.svg" alt="">${welle}
+    <div class="bild"><div class="halter" style="--v:${f.foto.v}"><img class="henne" src="art/henne.svg" alt="">
+      <div class="rahmen"><img src="${foto(f.foto)}" alt="Foto der gesuchten Rasse"></div></div></div>
+    <div class="blatt"><img class="gras" src="art/gras.svg" alt=""><img class="hund" src="art/${gast}.svg" alt="">${welle}
       <h1>${waehle(TIERE[r.tier].frage)}</h1>
       <div class="antworten">${f.antworten.map((a) => `<button data-id="${a.id}" class="${a.n.length > 22 ? "lang" : ""}">${esc(a.n)}</button>`).join("")}</div>
     </div>`);
@@ -114,7 +111,7 @@ function frage() {
 function tierbild(f) {
   return f.foto.st
     ? `<img class="aufkleber gross ${f.foto.e || ""}" src="sticker/${f.foto.st}" alt="${esc(f.rasse.n)}">`
-    : `<div class="rahmen schief" style="--v:${verhaeltnis(f.foto)}"><img src="${foto(f.foto)}" alt="${esc(f.rasse.n)}"></div>`;
+    : `<div class="rahmen schief" style="--v:${f.foto.v}"><img src="${foto(f.foto)}" alt="${esc(f.rasse.n)}"></div>`;
 }
 
 function aufloesung(f, imSpiel, zurueck) {
@@ -123,7 +120,7 @@ function aufloesung(f, imSpiel, zurueck) {
   const getippt = imSpiel && !gut ? RASSEN.find((x) => x.id === f.tipp).n : "";
   zeige(`aufloesung${imSpiel && !gut ? " daneben" : ""}`, `
     ${himmel()}${imSpiel && gut ? konfetti() : ""}
-    <div class="buehne"><img class="hof" src="art/hof.svg" alt=""><div class="tierbild${f.foto.st ? "" : " mitrahmen"}">${tierbild(f)}</div><img class="henne" src="art/${r.t === "hund" ? "henne" : "beagle"}.svg" alt=""><img class="gras" src="art/gras.svg" alt=""></div>
+    <div class="buehne"><img class="hof" src="art/hof.svg" alt=""><div class="tierbild${f.foto.st ? (f.foto.e.includes("unten") ? "" : " ganz") : " mitrahmen"}">${tierbild(f)}</div><img class="henne" src="art/${r.t === "hund" ? "henne" : "beagle"}.svg" alt=""><img class="gras" src="art/gras.svg" alt=""></div>
     ${imSpiel ? `<div class="ruf" role="status">${gut ? waehle(LOB) : "Knapp daneben"}</div>` : ""}
     <div class="blatt">${welle}
       <h1 class="${r.n.length > 17 ? "lang" : ""}">${esc(r.n)}</h1>
@@ -163,7 +160,7 @@ function liste(tier = "hund", oben = 0) {
   zeige("liste", `
     <div class="kopf"><button class="rund" id="zurueck" aria-label="Zurück">${icon.zurueck}</button><h1>Alle Rassen</h1></div>
     <div class="wahl" role="group" aria-label="Tierart">${["hund", "huhn"].map((t) => `<button data-t="${t}" aria-pressed="${t === tier}">${TIERE[t].n}</button>`).join("")}</div>
-    <div class="raster">${karten.map((r) => `<button data-id="${r.id}"><img loading="lazy" src="${foto(FOTOS[r.id][0])}" alt=""><span>${esc(r.n)}</span></button>`).join("")}</div>
+    <div class="raster">${karten.map((r) => `<button data-id="${r.id}"><i class="${FOTOS[r.id][0].st ? "" : "voll"}"><img loading="lazy" src="${FOTOS[r.id][0].st ? `sticker/${FOTOS[r.id][0].st}` : foto(FOTOS[r.id][0])}" alt=""></i><span>${esc(r.n)}</span></button>`).join("")}</div>
     <details><summary>Wer hat die Fotos gemacht?</summary>
       <p>Alle Fotos stammen von Wikimedia Commons. Sie sind zugeschnitten, einige auch freigestellt. Die bearbeiteten Bilder stehen jeweils unter derselben Lizenz wie das Original.</p>
       <ul>${karten.flatMap((r) => FOTOS[r.id].map((f) => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(r.n)}</a>: ${esc(f.by)}, ${f.licurl ? `<a href="${esc(f.licurl)}" target="_blank" rel="noopener">${esc(f.lic)}</a>` : esc(f.lic)}</li>`)).join("")}</ul></details>`);
@@ -180,6 +177,10 @@ start();
 
 // Offline spielen: erst die Oberfläche, danach alle Fotos im Hintergrund speichern.
 if ("serviceWorker" in navigator && window.isSecureContext) {
+  // Neue Fassung sofort zeigen, aber nie mitten in einer Runde.
+  if (navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (app.className === "s-start") location.reload(); }, { once: true });
+  }
   navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then((reg) => {
     const dateien = Object.values(FOTOS).flat().flatMap((f) => [foto(f), ...(f.st ? [`sticker/${f.st}`] : [])]);
     setTimeout(() => reg.active.postMessage({ speichern: dateien }), 3000);
