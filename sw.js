@@ -24,6 +24,7 @@ self.addEventListener("message", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (url.href.startsWith(`${registration.scope}gezeichnet/`)) return; // eigene Fassung mit eigenem Speicher
   const bild = /\/(fotos|sticker)\//.test(url.pathname);
   e.respondWith((async () => {
     const treffer = await caches.match(e.request, { ignoreSearch: true });
