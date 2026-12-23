@@ -161,4 +161,5 @@ details ul{padding-left:18px;margin:10px 0}details li{margin-bottom:6px;overflow
 
 /* Gezeichnete Fassung */
 .raster i{background:#BDE2FF}
-.s-start .links{left:6px;bottom:-6px}.s-start .rechts{right:12px;bottom:-8px}
+.s-start .links{left:6px;bottom:42px}.s-start .rechts{right:10px;bottom:30px}
+.s-start .henne{display:none}
