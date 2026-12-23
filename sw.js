@@ -9,7 +9,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(HUELLE).then((c) => c.addAll(DATEIEN.map((d) => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== HUELLE && k !== BILDER).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^(huelle|bilder)-/.test(k) && k !== HUELLE && k !== BILDER).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("message", (e) => {
   if (!e.data?.speichern) return;
