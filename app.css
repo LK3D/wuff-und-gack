@@ -76,7 +76,7 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}
 .leiste{position:relative;z-index:3;display:flex;align-items:center;gap:14px;padding:calc(var(--oben) + 10px) 18px 0 16px}
 .klein{width:46px;height:46px}
 .punkte{flex:1;display:flex;gap:5px;background:var(--nacht);border-radius:15px;padding:11px 14px}
-.punkte i{flex:1;height:8px;border-radius:4px;background:#ffffff45}.punkte .gut{background:var(--gelb)}.punkte .falsch{background:var(--tomate)}.punkte .jetzt{background:#fff}
+.punkte i{flex:1;height:8px;border-radius:4px;background:#ffffff45}.punkte .gut{background:var(--gelb)}.punkte .fehl{background:var(--tomate)}.punkte .jetzt{background:#fff}
 /* Der Rahmen hat immer genau die Form des Fotos: Es wird nie beschnitten, und das Gras reicht nur bis in den weißen Rand. */
 .bild{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;margin:86px 20px -7px;container-type:size}
 .halter{position:relative}

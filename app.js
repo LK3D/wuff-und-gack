@@ -103,7 +103,7 @@ function vorladen(f) {
 function leiste(r) {
   const stand = r.art === "endlos"
     ? `<div class="punkte zaehler"><b>${Spiel.richtige(r)} richtig</b><span role="img" aria-label="${LEBEN - Spiel.fehler(r)} von ${LEBEN} Herzen übrig">${Array.from({ length: LEBEN }, (_, i) => icon.herz(i < LEBEN - Spiel.fehler(r))).join("")}</span></div>`
-    : `<div class="punkte" role="img" aria-label="Frage ${r.nr + 1} von ${r.fragen.length}">${r.fragen.map((x, i) => `<i class="${i === r.nr ? "jetzt" : x.tipp === null ? "" : x.tipp === x.rasse.id ? "gut" : "falsch"}"></i>`).join("")}</div>`;
+    : `<div class="punkte" role="img" aria-label="Frage ${r.nr + 1} von ${r.fragen.length}">${r.fragen.map((x, i) => `<i class="${i === r.nr ? "jetzt" : x.tipp === null ? "" : x.tipp === x.rasse.id ? "gut" : "fehl"}"></i>`).join("")}</div>`;
   return `<div class="leiste"><button class="rund klein" id="zu" aria-label="Runde beenden">${icon.zu}</button>${stand}</div>`;
 }
 
