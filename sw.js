@@ -1,5 +1,5 @@
 // Speichert das Spiel für unterwegs. VERSION bei jeder Änderung hochzählen (macht tools/bauen.py).
-const VERSION = "1899fde0";
+const VERSION = "e94a4a8e";
 const HUELLE = `huelle-${VERSION}`, BILDER = "bilder-1";
 const DATEIEN = ["./", "index.html", "app.css", "app.js", "spiel.js", "rassen.js", "fotos.js", "manifest.webmanifest",
   "fonts/bagel.woff2", "fonts/figtree.woff2", "art/hof.svg", "art/hof-weg.svg", "art/henne.svg", "art/beagle.svg",
@@ -11,17 +11,25 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^(huelle|bilder)-/.test(k) && k !== HUELLE && k !== BILDER).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
+let laeuft = null; // Speichern im Hintergrund, immer nur einmal gleichzeitig
+async function speichern(liste) {
+  const c = await caches.open(BILDER);
+  const gebraucht = new Set(liste.map((u) => new URL(u, registration.scope).href)), da = new Set();
+  for (const alt of await c.keys()) if (gebraucht.has(alt.url)) da.add(alt.url); else await c.delete(alt); // nicht mehr verwendete Bilder
+  const offen = [...gebraucht].filter((u) => !da.has(u));
+  let netz = true;
+  const spur = async () => {
+    while (offen.length && netz) {
+      try { await c.add(offen.shift()); } catch { netz = false; } // kein Netz: Die Seite fragt später noch einmal
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, spur));
+  return netz;
+}
 self.addEventListener("message", (e) => {
   if (!e.data?.speichern) return;
-  e.waitUntil((async () => {
-    const c = await caches.open(BILDER);
-    const gebraucht = new Set(e.data.speichern.map((u) => new URL(u, registration.scope).href));
-    for (const alt of await c.keys()) if (!gebraucht.has(alt.url)) await c.delete(alt); // nicht mehr verwendete Bilder
-    for (const url of e.data.speichern) {
-      if (await c.match(url)) continue;
-      try { await c.add(url); } catch { return; } // kein Netz: beim nächsten Start geht es weiter
-    }
-  })());
+  laeuft ??= speichern(e.data.speichern).catch(() => false).finally(() => { laeuft = null; });
+  e.waitUntil(laeuft.then((fertig) => e.source?.postMessage({ fertig })));
 });
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);

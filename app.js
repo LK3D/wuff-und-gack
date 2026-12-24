@@ -353,6 +353,12 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
   }
   navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then((reg) => {
     const dateien = Object.values(FOTOS).flat().flatMap((f) => [foto(f), ...(f.st ? [`sticker/${f.st}`] : []), ...(f.l ? [`lupe/${f.f}`] : [])]);
-    setTimeout(() => reg.active.postMessage({ speichern: dateien }), 3000);
+    // Das Handy darf das Speichern jederzeit unterbrechen, deshalb wird nachgefragt, bis alles da ist.
+    let fertig = false;
+    const weiter = () => { if (!fertig && !document.hidden && navigator.onLine) reg.active.postMessage({ speichern: dateien }); };
+    navigator.serviceWorker.addEventListener("message", (e) => { if (e.data?.fertig) fertig = true; });
+    document.addEventListener("visibilitychange", weiter);
+    setTimeout(weiter, 3000);
+    const uhr = setInterval(() => { if (fertig) clearInterval(uhr); else weiter(); }, 20000);
   }).catch(() => { /* ohne Speicher läuft das Spiel online weiter */ });
 }

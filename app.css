@@ -115,7 +115,7 @@ img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}
 .fenster{position:relative;overflow:hidden;border-radius:34px;width:var(--w);height:calc(var(--w)/var(--v))}
 .zoom{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
 .zoom img{border-radius:0;width:100%;height:100%}.zoom .scharf{position:absolute}
-.wert{position:absolute;right:14px;bottom:calc(100% + 12px);background:#fff;border-radius:22px;padding:9px 17px 11px;font:400 22px/1 Bagel,Figtree,sans-serif}
+.wert{position:absolute;left:max(106px,100% - 138px);white-space:nowrap;bottom:calc(100% + 12px);background:#fff;border-radius:22px;padding:9px 17px 11px;font:400 22px/1 Bagel,Figtree,sans-serif}
 .zeile{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .mehr{flex:none;height:44px;border-radius:22px;padding:0 18px;background:var(--nacht);color:#fff;font-size:16px;font-weight:700;transition:opacity .2s}.mehr.leer{opacity:0;pointer-events:none}
 /* Eintippen */
