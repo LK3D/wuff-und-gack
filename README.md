@@ -1,9 +1,17 @@
 # Wuff & Gack
 
-Ein kleines Ratespiel: Welche Hunde- oder Hühnerrasse ist auf dem Foto zu sehen? Drei Stufen, Rekorde, und nach dem ersten Laden geht es auch ohne Internet.
+Ein kleines Ratespiel: Welche Hunde- oder Hühnerrasse ist auf dem Foto zu sehen? 100 Rassen, drei Stufen, Rekorde, und nach dem ersten Laden geht es auch ohne Internet.
 
-- `rassen.js`: Rassen mit Stufe, Herkunft und Erkennungsmerkmal
-- `fotos.js`: Fotos, Sticker und Bildnachweise
+- **Leicht, Mittel, Schwer:** Foto mit vier Namen oder ein Name mit vier Fotos. Die falschen Antworten sind möglichst ähnliche Rassen. Was schon gelöst ist, taucht nicht mehr als Antwort auf, außer in einzelnen gemischten Fragen, in denen eine Rasse mit einem anderen Foto wiederkommen kann.
+- **Lupe:** Zuerst ist nur ein Ausschnitt zu sehen, frühes Raten bringt mehr Punkte.
+- **Profi:** Namen eintippen, kleine Tippfehler zählen nicht.
+- **Endlos:** alle Stufen gemischt, bis drei Fehler gemacht sind.
+- **Sammelalbum:** Jede sicher erkannte Rasse wird zum Sticker.
+
+Dateien:
+
+- `rassen.js`: Rassen mit Stufe, Herkunft und Erkennungsmerkmal, ähnliche Rassen und andere Schreibweisen
+- `fotos.js`: Fotos, Sticker, Ausschnitte und Bildnachweise (Bilder in `fotos/`, `sticker/` und `lupe/`)
 - `spiel.js`: Spielregeln, `app.js` und `app.css`: Oberfläche
 - `sw.js`: Speicher für das Spielen ohne Internet
 
