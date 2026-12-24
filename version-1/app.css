@@ -1,0 +1,160 @@
+@font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format("woff2");font-display:block}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--himmel:#A6D8FF;--nacht:#17265E;--gelb:#FFD04A;--tomate:#F4574A;--oben:env(safe-area-inset-top,0px);--unten:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#8ECBFF;overflow:hidden;overscroll-behavior:none}
+body{font-family:Figtree,system-ui,sans-serif;font-weight:500;color:var(--nacht);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+#app{position:fixed;inset:0;width:100%;max-width:480px;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(#8ECBFF,#E3F4FF 62%);-webkit-user-select:none;user-select:none}
+h1,h2,.knopf,.tier b,.stufe b,.ruf{font-family:Bagel,Figtree,sans-serif;font-weight:400}
+h1{margin:0;outline:none}h2{margin:0}p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--nacht);outline-offset:3px}
+button:active{transform:scale(.97)}
+img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none}
+
+.sonne{position:absolute;right:20px;top:calc(var(--oben) + 98px);width:80px;height:80px;border-radius:50%;background:#FFE07A}
+.wolke{position:absolute;width:78px;fill:#fff;opacity:.85;animation:zieh 26s ease-in-out infinite alternate}
+.w1{left:22px;top:calc(var(--oben) + 206px)}.w2{right:60px;top:calc(var(--oben) + 152px);width:64px;animation-duration:19s}
+@keyframes zieh{to{transform:translateX(26px)}}
+
+.buehne{position:relative;flex:1;min-height:0}
+.hof{position:absolute;left:0;width:100%;height:auto}
+.gras{position:absolute;left:-2px;width:calc(100% + 4px);height:auto}
+.aufkleber{position:absolute;height:auto;filter:drop-shadow(0 5px 0 rgba(23,38,94,.16))}
+.blatt{position:relative;z-index:2;background:#fff;padding:0 18px calc(var(--unten) + 18px)}
+.welle{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:36px;fill:#fff}
+.knopf{display:block;width:100%;height:64px;border-radius:32px;background:var(--nacht);color:#fff;font-size:24px;line-height:1}
+.knopf.hell{background:var(--himmel);color:var(--nacht)}
+.rund{position:relative;z-index:3;width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.sterne{display:inline-flex;gap:2px}.stern{width:24px;height:24px;fill:#d9e8f7}.stern.an{fill:#FFB81F}
+
+/* Start */
+.s-start h1{position:absolute;z-index:1;left:24px;top:calc(var(--oben) + 26px);font-size:clamp(54px,17vw,74px);line-height:.9}
+.s-start .hof{top:calc(100% - 330px)}
+.s-start .henne{position:absolute;right:18px;bottom:190px;width:104px}
+.s-start .links{left:-24px;bottom:-18px;width:min(282px,72%)}
+.s-start .rechts{right:8px;bottom:-26px;width:min(178px,46%);transform-origin:50% 100%;animation:pick 5s 1.500s infinite}
+.s-start .links{transform-origin:50% 100%;animation:wipp 5s infinite}
+@keyframes wipp{0%,86%,100%{transform:none}90%{transform:rotate(-2.500deg)}95%{transform:rotate(2deg)}}
+@keyframes pick{0%,88%,100%{transform:none}92%{transform:rotate(7deg)}96%{transform:rotate(-1deg)}}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:26px}
+.tier{border-radius:34px;padding:19px 0 21px;text-align:center}
+.tier b{display:block;font-size:32px;line-height:1}.tier span{display:block;font-size:16px;font-weight:600;margin-top:5px}
+.hell{background:var(--himmel)}.gelb{background:var(--gelb)}
+.link{display:block;margin:8px auto -8px;padding:12px 16px;font-size:16px;font-weight:700}
+
+/* Stufen */
+.s-stufen .rund{position:absolute;left:16px;top:calc(var(--oben) + 12px)}
+.s-stufen h1{position:absolute;z-index:1;left:24px;top:calc(var(--oben) + 72px);font-size:42px;line-height:1}
+.s-stufen .sonne{top:calc(var(--oben) + 52px);right:32px}.s-stufen .w1{top:calc(var(--oben) + 190px);left:210px}.s-stufen .w2{top:calc(var(--oben) + 104px);right:66px}
+.weg{position:absolute;left:0;right:0;bottom:0;height:536px}
+.weg .hof{top:-108px;height:648px;object-fit:cover;object-position:0 0}
+.stufe{position:absolute;z-index:1;width:min(250px,64%);height:92px;border-radius:46px;padding:0 26px;text-align:left}
+.stufe>span{display:block;font-size:15px;font-weight:600;margin-top:5px}
+.stufe .oben{display:flex;justify-content:space-between;align-items:center;margin:0}
+.stufe b{font-size:28px;line-height:1}
+.schwer{left:16px;bottom:346px;background:var(--nacht);color:#fff}.schwer .stern:not(.an){fill:#ffffff40}
+.mittel{right:16px;bottom:222px;background:var(--gelb)}.mittel .stern{fill:#e3ab22}.mittel .stern.an{fill:#fff}
+.leicht{left:16px;bottom:98px;background:#fff}
+.weg .a{right:6px;bottom:350px;width:124px}.weg .b{right:10px;bottom:52px;width:112px}
+.weg.huhn .a{right:8px;width:104px;bottom:352px}.weg.huhn .b{right:10px;width:106px;bottom:44px}
+.zeichnung{position:absolute;left:2px;bottom:188px;width:116px}
+.weg .gras{bottom:0}
+
+/* Frage */
+.s-frage{background:linear-gradient(#8ECBFF,#CDE9FF 60%)}
+.sonne.weg{display:none}
+.s-frage .w1{left:-20px;top:calc(var(--oben) + 112px)}.s-frage .w2{right:-6px;top:calc(var(--oben) + 72px)}
+.leiste{position:relative;z-index:3;display:flex;align-items:center;gap:14px;padding:calc(var(--oben) + 10px) 18px 0 16px}
+.klein{width:46px;height:46px}
+.punkte{flex:1;display:flex;gap:5px;background:var(--nacht);border-radius:15px;padding:11px 14px}
+.punkte i{flex:1;height:8px;border-radius:4px;background:#ffffff45}.punkte .gut{background:var(--gelb)}.punkte .falsch{background:var(--tomate)}.punkte .jetzt{background:#fff}
+/* Der Rahmen hat immer genau die Form des Fotos: Es wird nie beschnitten, und das Gras reicht nur bis in den weißen Rand. */
+.bild{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;margin:86px 20px -7px;container-type:size}
+.halter{position:relative}
+.bild .henne{position:absolute;left:8px;top:-82px;width:90px}
+.rahmen{--p:max(32px,10.5cqw);--w:min(100cqw - 22px,(100cqh - 11px - var(--p))*var(--v));position:relative;width:calc(var(--w) + 22px);padding:11px 11px var(--p);border-radius:44px;background:#fff;animation:rein .35s cubic-bezier(.2,1.3,.4,1)}
+.rahmen img{width:var(--w);height:calc(var(--w)/var(--v));border-radius:34px}
+@keyframes rein{from{transform:scale(.94);opacity:0}}
+.s-frage .blatt .hund{position:absolute;right:20px;bottom:100%;width:66px;height:60px;object-fit:cover;object-position:50% 0}
+.s-frage .blatt{background:#BFE4FF;padding-top:16px;margin-top:44px}
+.s-frage .blatt::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:14px;background:#5DBD85}
+.s-frage .blatt .gras{bottom:calc(100% + 12px)}
+.s-frage .welle{fill:#BFE4FF}
+.s-frage h1{font-size:32px;line-height:1;padding-left:4px}
+.antworten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:14px}
+.antworten button{height:80px;border-radius:40px;background:#fff;font-size:19px;font-weight:700;line-height:1.1;padding:0 14px;text-align:center;transition:background .15s,opacity .2s,color .15s}
+.antworten .lang{font-size:16px;padding:0 10px}
+.antworten .richtig{background:var(--gelb);animation:huepf .45s}.antworten .daneben{background:var(--tomate);color:#fff;animation:nein .4s}.antworten .blass{opacity:.5}
+@keyframes huepf{40%{transform:translateY(-8px) scale(1.04)}}
+@keyframes nein{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+
+/* Auflösung */
+[class*=s-aufloesung] .sonne{left:20px;right:auto;top:calc(var(--oben) + 40px)}
+[class*=s-aufloesung] .w1{top:calc(var(--oben) + 190px)}[class*=s-aufloesung] .w2{top:calc(var(--oben) + 60px);right:150px}
+[class*=s-aufloesung] .hof,.s-ergebnis .hof{top:calc(100% - 292px)}
+[class*=s-aufloesung] .buehne .gras,.s-ergebnis .buehne .gras{bottom:20px}
+[class*=s-aufloesung] .buehne::after,.s-ergebnis .buehne::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:#5DBD85}
+.tierbild{position:absolute;left:0;right:0;top:calc(var(--oben) + 78px);bottom:42px;container-type:size;display:flex;justify-content:center;align-items:flex-end}
+.gross{position:static;max-width:88%;max-height:100%;animation:raus .55s cubic-bezier(.2,1.4,.4,1);transform-origin:50% 100%}
+.gross.l{margin-right:auto;margin-left:-14px}.gross.r{margin-left:auto;margin-right:-14px}
+@keyframes raus{from{transform:translateY(60px) scale(.7);opacity:0}}
+.ganz{z-index:1;bottom:34px}
+.mitrahmen{left:28px;right:28px;bottom:30px}
+.schief{transform:rotate(-2.500deg);flex:none}
+[class*=s-aufloesung] .buehne .henne{position:absolute;z-index:2;right:14px;bottom:8px;width:58px}
+.ruf{position:absolute;z-index:3;right:16px;top:calc(var(--oben) + 14px);transform:rotate(5deg);background:var(--tomate);color:#fff;font-size:34px;line-height:1;padding:14px 23px 16px;border-radius:36px;animation:ruf .45s .1s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes ruf{from{transform:rotate(-12deg) scale(.3);opacity:0}}
+.daneben .ruf{background:var(--nacht);font-size:27px}
+[class*=s-aufloesung] .blatt{padding:14px 24px calc(var(--unten) + 18px)}
+[class*=s-aufloesung] h1{font-size:44px;line-height:1}[class*=s-aufloesung] h1.lang{font-size:32px}
+.tipp{font-size:17px;font-weight:700;margin-top:8px}
+.merkmal{font-size:18px;line-height:1.4;margin-top:9px}.herkunft{font-size:16px;font-weight:700;margin:9px 0 18px}
+.konfetti{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.konfetti i{position:absolute;top:-20px;width:9px;height:16px;border-radius:3px;animation:fall 1.900s cubic-bezier(.3,.2,.7,1) both}.konfetti .k{width:12px;height:12px;border-radius:50%}
+@keyframes fall{to{transform:translate(var(--d),70vh) rotate(var(--r));opacity:0}}
+
+/* Ergebnis */
+.s-ergebnis h1{position:absolute;z-index:1;left:24px;top:calc(var(--oben) + 18px);font-size:62px;line-height:1}
+.s-ergebnis>.sterne{position:absolute;z-index:1;left:22px;top:calc(var(--oben) + 86px)}.s-ergebnis>.sterne .stern{width:44px;height:44px;fill:#ffffffb0}.s-ergebnis>.sterne .an{fill:#FFC21F;animation:raus .5s backwards}.s-ergebnis>.sterne .an:nth-child(2){animation-delay:.15s}.s-ergebnis>.sterne .an:nth-child(3){animation-delay:.3s}
+.s-ergebnis .sonne{top:calc(var(--oben) + 72px);right:14px}.s-ergebnis .w2{top:calc(var(--oben) + 150px);right:50px}
+.s-ergebnis .mitte{left:29%;bottom:22px;max-height:76%;width:auto;max-width:52%}
+.s-ergebnis .rechts{right:6px;bottom:20px;max-height:52%;width:auto;max-width:36%}
+.s-ergebnis .hund{position:absolute;left:-6px;bottom:18px;width:142px;height:150px;object-fit:cover;object-position:50% 0}
+.s-ergebnis .blatt{padding-top:12px}
+h2{font-size:26px;line-height:1.1;padding:0 4px}.s-ergebnis p{font-size:16px;font-weight:600;margin-top:4px;padding:0 4px}
+.falsch{display:flex;gap:12px;margin:12px -18px 0;padding:0 18px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.falsch::-webkit-scrollbar{display:none}
+.falsch button{position:relative;flex:1 0 148px;max-width:100%;height:122px;border-radius:30px;background:var(--himmel);overflow:hidden;scroll-snap-align:center}
+.falsch button:nth-child(even){background:var(--gelb)}
+.falsch img{position:absolute;left:8px;right:8px;top:8px;width:calc(100% - 16px);height:76px;object-fit:contain}
+.falsch .voll{width:auto;max-width:calc(100% - 16px);left:50%;right:auto;transform:translateX(-50%);border-radius:14px}
+.falsch span{position:absolute;left:8px;right:8px;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1.05}
+.drei{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:18px}.drei .knopf{font-size:21px}
+
+/* Alle Rassen */
+#app.s-liste{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 18px calc(var(--unten) + 30px)}
+.kopf{display:flex;align-items:center;gap:14px;padding:calc(var(--oben) + 12px) 0 16px}.kopf h1{font-size:34px;line-height:1}
+.wahl{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:26px;padding:5px;position:sticky;top:calc(var(--oben) + 6px);z-index:3}
+.wahl button{height:44px;border-radius:22px;font-size:18px;font-weight:700}.wahl [aria-pressed=true]{background:var(--gelb)}
+.raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding-top:16px;align-items:start}
+.raster button{text-align:center}
+.raster i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;padding:12px;border-radius:32px;background:#fff}
+.raster img{max-width:100%;max-height:100%;border-radius:0}.raster .voll img{border-radius:22px}
+.raster span{display:block;font-size:16px;font-weight:700;line-height:1.15;margin-top:7px}
+details{margin-top:28px;font-size:16px;line-height:1.45;-webkit-user-select:text;user-select:text}summary{font-weight:700;padding:10px 0;cursor:pointer}
+details ul{padding-left:18px;margin:10px 0}details li{margin-bottom:6px;overflow-wrap:anywhere}details a{color:inherit;font-weight:700}
+
+/* Kleine Höhen, etwa Safari mit Leisten oder iPhone SE */
+@media (max-height:810px){
+  .s-stufen h1{font-size:30px;left:80px;top:calc(var(--oben) + 10px)}.s-stufen .sonne{top:calc(var(--oben) + 16px);right:20px}
+}
+@media (max-height:740px){
+  .s-start .links{width:min(230px,58%)}.s-start .rechts{width:min(148px,40%)}.s-start .henne{bottom:158px;width:86px}
+  .bild{margin-top:52px}.bild .henne{width:56px;top:-51px}
+  .antworten button{height:66px}.antworten{gap:10px;padding-top:12px}.s-frage h1{font-size:28px}.s-frage .blatt{padding-top:12px}
+  .weg{height:462px}.stufe{height:82px}.leicht{bottom:66px}.mittel{bottom:172px}.schwer{bottom:278px}.zeichnung{bottom:148px;width:100px}.weg .a{bottom:276px;width:116px}.weg .b{bottom:30px;width:106px}.weg.huhn .a{bottom:272px;width:98px}.weg.huhn .b{bottom:26px;width:96px}
+  [class*=s-aufloesung] h1{font-size:36px}[class*=s-aufloesung] h1.lang{font-size:27px}.merkmal{font-size:17px}
+  .tier{padding:15px 0 17px}.zwei{padding-top:16px}.knopf{height:58px}
+  .s-ergebnis h1{font-size:50px}.s-ergebnis>.sterne{top:calc(var(--oben) + 72px)}.falsch button{height:108px}.falsch img{height:64px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.konfetti{display:none}}
